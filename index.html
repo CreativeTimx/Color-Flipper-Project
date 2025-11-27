@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Flipper | project 1</title>
+
+    <style>
+        .container{
+            display: grid;
+            align-items: center;
+            justify-content: center;
+            margin: 300px 0;
+            gap: 40px;
+        }
+        h1{
+            font-size: 19px;
+            font-family: sans-serif;
+            text-align: center;
+        }
+        button{
+            margin: 10px 30px;
+            padding: 10px 50px;
+            cursor: pointer;
+            outline: none;
+            background-color: black;
+            color: white;
+            font-size: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body id="displayColor">
+    <div class="container">
+        <h1 id="textDisplay">Current Color: #FFFFFF</h1>
+
+        <div>
+            <button id="hex">Change Color [HEX]</button>
+            <button id="rgb">Change Color [RBG]</button>
+        </div>
+    </div>
+</body>
+
+<script>
+    const textDisplay = document.getElementById('textDisplay');
+    const displayHex = document.getElementById('hex');
+    const displayRgb = document.getElementById('rgb');
+    const displayColor = document.getElementById('displayColor');
+
+    const hex = ["0","1","2","3","4","5","6","7","8","9","A","B","C","D","E","F"];
+
+    displayHex.addEventListener('click', () => {
+        let hexTag = "#";
+        for(let i=0; i<6; i++){
+            hexTag += hex[Math.floor(Math.random() * hex.length)]
+        }
+        displayColor.style.backgroundColor = hexTag;
+        textDisplay.textContent = "Current Color: " + hexTag; 
+    })
+
+    const rbg = ["red", "blue", "yellow", "green", "cyan","gray"];
+
+    displayRgb.addEventListener('click', () =>{
+
+        const rbgTag = rbg[Math.floor(Math.random() * rbg.length)];
+        displayColor.style.backgroundColor = rbgTag;
+        textDisplay.textContent = "Current Color: " + rbgTag;
+    })
+
+
+
+
+
+</script>
+</html>
